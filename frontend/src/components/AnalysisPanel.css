@@ -1,0 +1,66 @@
+.analysis-panel {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+}
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.analysis-card {
+  background: rgba(0,0,0,0.2);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+.sentiment-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sentiment-display .emoji { font-size: 2.5rem; }
+.sentiment-display .label { text-transform: capitalize; font-weight: bold; }
+
+.readability-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  margin-top: 0.5rem;
+  font-weight: bold;
+}
+.level-easy { background: rgba(0,255,100,0.2); color: #00ff66; }
+.level-medium { background: rgba(255,200,0,0.2); color: #ffcc00; }
+.level-hard { background: rgba(255,50,50,0.2); color: #ff5555; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+.chip {
+  background: var(--glass-bg);
+  padding: 0.3rem 0.8rem;
+  border-radius: 15px;
+  font-size: 0.9rem;
+  border: 1px solid var(--glass-border);
+}
+.word-freq-chart {
+  margin-top: 1.5rem;
+  background: rgba(0,0,0,0.2);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+}
+.freq-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.freq-bar-container .word { width: 100px; text-align: right; font-size: 0.9rem; }
+.bar-wrapper { flex: 1; background: var(--glass-bg); height: 12px; border-radius: 6px; overflow: hidden; }
+.bar { height: 100%; background: var(--accent-teal); border-radius: 6px; }
+.freq-bar-container .count { width: 30px; font-size: 0.9rem; color: var(--text-secondary); }

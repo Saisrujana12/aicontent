@@ -1,0 +1,25 @@
+.voice-player {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.5rem;
+  background: var(--glass-bg);
+  border-radius: var(--radius-sm);
+  width: fit-content;
+}
+.voice-player button {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+.voice-player button:hover:not(:disabled) {
+  opacity: 1;
+  transform: scale(1.1);
+}
+.voice-player button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}

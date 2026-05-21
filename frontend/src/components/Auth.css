@@ -1,0 +1,35 @@
+.auth-container {
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  max-width: 320px;
+  margin: 1rem auto;
+  text-align: center;
+}
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.auth-container input {
+  padding: 0.8rem;
+  border-radius: var(--radius-sm);
+  background: rgba(0,0,0,0.2);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+.auth-profile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--glass-bg);
+  border-radius: var(--radius-md);
+}
+.text-btn {
+  background: none;
+  border: none;
+  color: var(--accent-teal);
+  margin-top: 1rem;
+  cursor: pointer;
+}
