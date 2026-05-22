@@ -1,0 +1,176 @@
+/* ===== SUMMARIZER ===== */
+.summarizer {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.summarizer__textarea-wrap {
+  position: relative;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(16px);
+  transition: var(--transition-fast);
+  overflow: hidden;
+}
+.summarizer__textarea-wrap:focus-within {
+  border-color: rgba(0, 210, 255, 0.3);
+  box-shadow: 0 0 30px rgba(0, 210, 255, 0.06), inset 0 0 30px rgba(0, 210, 255, 0.02);
+}
+
+/* Drag over state */
+.summarizer__textarea-wrap--dragover {
+  border-color: var(--accent-teal) !important;
+  box-shadow: 0 0 40px rgba(0, 210, 255, 0.15), inset 0 0 40px rgba(0, 210, 255, 0.04);
+  background: rgba(0, 210, 255, 0.04);
+}
+
+.summarizer__drop-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 210, 255, 0.06);
+  backdrop-filter: blur(4px);
+  border-radius: var(--radius-lg);
+  z-index: 10;
+  animation: fadeIn 0.2s ease-out;
+  border: 2px dashed var(--accent-teal);
+}
+
+.summarizer__drop-icon {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+  animation: float 2s ease-in-out infinite;
+}
+
+.summarizer__drop-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent-teal);
+  letter-spacing: 0.5px;
+}
+
+.summarizer__textarea {
+  width: 100%;
+  min-height: 200px;
+  padding: 24px;
+  padding-bottom: 40px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  resize: vertical;
+}
+.summarizer__textarea::placeholder {
+  color: var(--text-muted);
+}
+.summarizer__textarea:disabled {
+  opacity: 0.5;
+}
+
+.summarizer__count {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* Actions row */
+.summarizer__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  gap: 12px;
+}
+
+.summarizer__secondary-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Icon buttons */
+.summarizer__btn-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  color: var(--text-secondary);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+.summarizer__btn-icon:hover:not(:disabled) {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  transform: scale(1.1);
+}
+.summarizer__btn-icon:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Primary button */
+.summarizer__btn-primary {
+  padding: 12px 32px;
+  border: none;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--accent-teal), var(--accent-purple));
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+  min-width: 160px;
+  justify-content: center;
+}
+.summarizer__btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: var(--transition-fast);
+}
+.summarizer__btn-primary:hover:not(:disabled)::before {
+  opacity: 1;
+}
+.summarizer__btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 210, 255, 0.25), 0 0 60px rgba(123, 47, 247, 0.15);
+}
+.summarizer__btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+.summarizer__btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Loading spinner */
+.summarizer__spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
